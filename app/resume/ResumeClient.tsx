@@ -5,6 +5,7 @@ import {
   BriefcaseBusiness,
   Download,
   ExternalLink,
+  Github,
   GraduationCap,
   Languages,
   Linkedin,
@@ -16,323 +17,383 @@ import {
 
 type Language = "en" | "fr";
 
-const sharedSkills = [
-  {
-    label: "Front-End",
-    items: [
-      "Angular 9+",
-      "TypeScript",
-      "RxJS",
-      "React.js",
-      "Redux",
-      "Vue.js",
-      "Nuxt.js",
-      "Next.js",
-      "JavaScript ES6+",
-      "HTML5",
-      "CSS3",
-      "Bootstrap",
-      "Responsive Design",
-      "Micro-frontends",
-    ],
-  },
-  {
-    label: "Back-End & APIs",
-    items: [
-      "Java",
-      "Spring Boot",
-      "Node.js",
-      "Express.js",
-      "Python",
-      "ASP.NET C#",
-      "Laravel",
-      "REST APIs",
-      "GraphQL",
-      "Microservices",
-      "JWT",
-      "OAuth2/OpenID Connect",
-    ],
-  },
-  {
-    label: "Data, AI & DevOps",
-    items: [
-      "Elasticsearch",
-      "Redis",
-      "MongoDB",
-      "MySQL",
-      "PostgreSQL",
-      "SQL Server",
-      "Firebase",
-      "Oracle PL/SQL",
-      "RAG",
-      "Semantic Search",
-      "Hugging Face",
-      "ONNX Runtime",
-      "Groq API",
-      "Docker",
-      "Git",
-      "Jenkins",
-      "CI/CD",
-      "Liferay DXP",
-      "Keycloak",
-      "Qlik Sense",
-    ],
-  },
-];
-
 const content = {
-  en: {
-    languageName: "English",
-    downloadLabel: "Download English CV",
-    title: "Java Full-Stack Consultant",
-    location: "Tunis, Tunisia",
-    labels: {
-      profile: "Professional Summary",
-      skills: "Technical Skills",
-      experience: "Professional Experience",
-      projects: "Projects",
-      education: "Education, Certifications & Languages",
-      certifications: "Certifications",
-      languages: "Languages",
+  "en": {
+    "languageName": "English",
+    "downloadLabel": "Download English CV",
+    "title": "Full-Stack Engineer",
+    "location": "Tunis, Tunisia",
+    "labels": {
+      "profile": "PROFESSIONAL SUMMARY",
+      "skills": "TECHNICAL SKILLS",
+      "experience": "PROFESSIONAL EXPERIENCE",
+      "projects": "PROJECTS",
+      "education": "EDUCATION, CERTIFICATIONS AND LANGUAGES",
+      "certifications": "Certifications",
+      "languages": "Languages"
     },
-    summary:
-      "Front-End / Full Stack Developer with 4+ years of experience designing responsive web applications and integrations for international clients in telecommunications, banking and retail. Strong expertise in Angular, React, Vue.js, TypeScript, JavaScript, REST APIs and Spring Boot. Experienced in high-traffic portals, micro-frontends and back-office applications while collaborating with distributed teams across France, Morocco, Burkina Faso and Libya. Currently developing a multilingual AI- and RAG-powered customer support platform.",
-    skills: sharedSkills,
-    experience: [
+    "summary": "Full-Stack Engineer with 4+ years of experience delivering responsive, accessible and high-performance enterprise web applications in banking, telecom and retail. Strong in React, Angular, Nuxt.js, TypeScript, Java, Spring Boot, REST API integration and Liferay DXP. Experienced in secure frontend-to-backend integration using OAuth2, JWT, Keycloak, API gateways and role-based access control.",
+    "skills": [
       {
-        role: "Java / Liferay Developer",
-        company: "Keyrus - ATIB Bank, Libya",
-        period: "2026",
-        bullets: [
-          "Lead technical contact for the ATIB.LY redesign, coordinating with stakeholders and business analysts.",
-          "Developed a Spring Boot microservice to synchronize third-party financial data through REST APIs; delivered Liferay extensions, themes and CSP configuration.",
-        ],
+        "label": "Frontend",
+        "items": [
+          "React.js",
+          "Angular 9+",
+          "Nuxt.js",
+          "Vue.js",
+          "TypeScript",
+          "JavaScript ES6+",
+          "RxJS",
+          "HTML5",
+          "CSS3",
+          "responsive design",
+          "micro-frontends",
+          "UI/UX collaboration"
+        ]
       },
       {
-        role: "Front-End Developer - Nuxt.js / Vue.js",
-        company: "Keyrus - Maxit Orange Control Tower",
-        period: "2025",
-        bullets: [
-          "Contributed to Max It, a platform serving 8 Orange subsidiaries and targeting up to 80M users; built responsive Nuxt.js/Vue.js back-office modules using Domain-Driven Design.",
-          "Designed micro-frontend integrations and implemented Keycloak authentication, localization, roles and permission management while collaborating with distributed teams.",
-        ],
+        "label": "Integration & Security",
+        "items": [
+          "REST APIs",
+          "API Gateway",
+          "BFF",
+          "KrakenD",
+          "OAuth2",
+          "JWT",
+          "Keycloak",
+          "SSO",
+          "role-based access control",
+          "Liferay DXP Client Extensions & Workflows"
+        ]
       },
       {
-        role: "Full Stack Developer - React / Liferay DXP / Java",
-        company: "Keyrus - Maroc Telecom",
-        period: "2022 - 2025",
-        bullets: [
-          "Redesigned iam.ma, a portal serving 30M+ monthly visitors, and improved Lighthouse performance by 340%.",
-          "Built reusable React components, personalized Liferay themes/templates and Java/JSP integrations for portal and e-commerce modules; connected the CMS to back-end services and 50+ REST APIs.",
-        ],
+        "label": "Backend & DevOps",
+        "items": [
+          "Java",
+          "Spring Boot",
+          "Node.js",
+          "microservices",
+          "Apache Kafka",
+          "Docker",
+          "Kubernetes",
+          "Jenkins",
+          "CI/CD",
+          "Git",
+          "JUnit",
+          "Mockito"
+        ]
       },
       {
-        role: "Full Stack Developer - POS System",
-        company: "Keyrus - Orange Retail",
-        period: "2024 - 2025",
-        bullets: [
-          "Designed REST APIs for real-time transactions, inventory and payments; performed integration testing and debugging and supported Jenkins CI/CD pipelines.",
-          "Developed checkout and stock-management workflows while collaborating with front-end, back-end and business teams to ensure reliable integrations.",
-        ],
-      },
-      {
-        role: "Angular / Spring Boot Developer",
-        company: "Keyrus - Orange Burkina Faso",
-        period: "2022 - 2025",
-        bullets: [
-          "Built a back-office application with role-based access control, administration tools and back-end service integrations.",
-          "Created reusable Angular components and integrated Spring Boot APIs, forms, validation rules and user permissions.",
-        ],
-      },
-      {
-        role: "Front-End Developer - BI Dashboard",
-        company: "Keyrus",
-        period: "2022 - 2025",
-        bullets: [
-          "Embedded Qlik Sense visualizations into a web interface through the Mashup API.",
-          "Designed responsive dashboards and interactive filters to simplify analysis and business KPI monitoring.",
-        ],
-      },
-      {
-        role: "Full Stack Developer Intern",
-        company: "ESPADA",
-        period: "Feb. 2022 - Jun. 2022",
-        bullets: [
-          "Developed a Laravel/jQuery/Bootstrap ERP and Talend/Chart.js dashboards for business reporting.",
-          "Modelled MySQL data, implemented management modules and created ETL jobs to feed reporting indicators.",
-        ],
-      },
-      {
-        role: "Web Developer Intern",
-        company: "Hammamet Informatique Services",
-        period: "Jun. 2021 - Aug. 2021",
-        bullets: [
-          "Created a React.js/Firebase delivery platform and integrated automated notifications through the WhatsApp Business API.",
-          "Developed order-tracking interfaces, user authentication and real-time Firebase data synchronization.",
-        ],
-      },
+        "label": "Data",
+        "items": [
+          "PostgreSQL",
+          "MySQL",
+          "SQL Server",
+          "Elasticsearch",
+          "Redis",
+          "Qlik Sense"
+        ]
+      }
     ],
-    projects: [
+    "experienceIntro": "Keyrus | 2022 - Present",
+    "experience": [
       {
-        name: "AI/RAG Customer Support and Semantic Search Platform",
-        period: "2026 - In Progress",
-        bullets: [
-          "Designing a multilingual platform with document ingestion, chunking, embeddings, vector search and contextual answer generation in Arabic, French and English.",
-          "Building Spring Boot/Python pipelines with Elasticsearch and Redis; integrating Groq API, Hugging Face and ONNX Runtime; automating ticket categorization and prioritization; containerizing with Docker.",
-        ],
+        "role": "Full-Stack Developer - Angular / Liferay / Spring Boot",
+        "company": "BEA (Banque Extérieure d'Algérie), Algeria",
+        "period": "2026 - Present",
+        "bullets": [
+          "Rebuilding the banking portal with Angular and Liferay DXP, including customer onboarding and loan and card-request journeys.",
+          "Developing Java/Spring Boot services and a BFF API connecting the web portal to the bank's mobile application, with Kafka for event-driven communication between microservices.",
+          "Integrating SSO and approval workflows for customer requests through secure REST APIs."
+        ]
       },
       {
-        name: "Car Rental Web Platform",
-        period: "Dec. 2020 - Jan. 2021",
-        bullets: [
-          "Built with React/Redux, Node.js, Express.js and MongoDB, including vehicle search, JWT authentication, Stripe payments and an administration dashboard.",
-        ],
+        "role": "Full-Stack Developer - React / Java / Spring Boot",
+        "company": "Keyrus - ATIB Bank, Libya",
+        "period": "2026",
+        "bullets": [
+          "Contributed to the redesign of ATIB.LY in coordination with stakeholders and business analysts.",
+          "Developed React features and Spring Boot microservices, using Kafka for event-driven communication between services and REST integrations for financial-data synchronization; applied TDD with JUnit/Mockito and delivered Liferay extensions, themes and CSP configuration."
+        ]
       },
       {
-        name: "Library Management System",
-        period: "Mar. 2021 - Apr. 2021",
-        bullets: [
-          "Developed a Java Swing/MySQL desktop application using MVC architecture to manage books, members, loans and due dates.",
-        ],
+        "role": "Full-Stack Developer - Angular / Liferay",
+        "company": "Keyrus - Wafacash",
+        "period": "2025",
+        "bullets": [
+          "Developed workflows for a Liferay DXP B2B application supporting Wafacash's corporate partner operations.",
+          "Developed Angular interfaces for partner dashboards and contributed to internal web applications built on Liferay DXP."
+        ]
       },
+      {
+        "role": "Full-Stack Developer - Nuxt.js / Spring Boot",
+        "company": "Keyrus - Max It Orange Control Tower",
+        "period": "2025",
+        "bullets": [
+          "Contributed to a multi-tenant platform designed to scale across 7 international markets in the MEA region, with responsive back-office modules and micro-frontends.",
+          "Developed Nuxt.js features and integrated KrakenD API Gateway, Spring Boot services, Keycloak, localization, roles and permissions."
+        ]
+      },
+      {
+        "role": "Full-Stack Developer - Angular / Spring Boot",
+        "company": "Keyrus - Orange Retail",
+        "period": "2024 - 2025",
+        "bullets": [
+          "Developed Angular checkout and stock-management workflows and integrated REST APIs for real-time transactions, inventory and payments.",
+          "Contributed to event-driven Spring Boot services with Kafka, automated tests and Jenkins CI/CD pipelines."
+        ]
+      },
+      {
+        "role": "Full-Stack Developer - React / Spring Boot / Liferay DXP",
+        "company": "Keyrus - Maroc Telecom",
+        "period": "2022 - 2025",
+        "bullets": [
+          "Redesigned iam.ma, a portal serving 30M+ monthly visitors, with features for web and mobile platforms.",
+          "Built Liferay DXP Client Extensions and reusable React components; developed Spring Boot services and a BFF Gateway between Liferay and the mobile application.",
+          "Integrated 50+ secure REST APIs for portal and e-commerce modules."
+        ]
+      },
+      {
+        "role": "Full-Stack Developer - Angular / Spring Boot",
+        "company": "Keyrus - Orange Burkina Faso",
+        "period": "2022 - 2025",
+        "bullets": [
+          "Built reusable Angular components for a back-office application, including forms, validation rules, administration tools and role-based access control.",
+          "Integrated Spring Boot APIs and backend services to deliver end-to-end business features."
+        ]
+      },
+      {
+        "role": "Full-Stack Developer Intern",
+        "company": "ESPADA",
+        "period": "Feb. 2022 - Jun. 2022",
+        "bullets": [
+          "Developed a Laravel, jQuery and Bootstrap ERP, designed the MySQL database, and created ETL jobs to automate reporting data preparation."
+        ]
+      },
+      {
+        "role": "Web Developer Intern",
+        "company": "Hammamet Informatique Services",
+        "period": "Jun. 2021 - Aug. 2021",
+        "bullets": [
+          "Developed a React.js/Firebase delivery platform with order tracking, Google OAuth 2.0 authentication and WhatsApp Business notifications."
+        ]
+      }
     ],
-    education: [
+    "projects": [
+      {
+        "name": "AI/RAG Customer Support and Semantic Search Platform",
+        "period": "2026 - In Progress",
+        "bullets": [
+          "Designing multilingual ingestion and retrieval flows: document processing, chunking, embeddings and vector search for contextual answers in Arabic, French and English.",
+          "Building Spring Boot/Python pipelines with Kafka, Elasticsearch and Redis, integrating Groq API, Hugging Face and ONNX Runtime.",
+          "Containerizing services with Docker and Kubernetes; the personal project is currently in progress."
+        ]
+      },
+      {
+        "name": "Car Rental Web Platform",
+        "period": "Dec. 2020 - Jan. 2021",
+        "bullets": [
+          "Developed a React/Redux application with JWT authentication, Stripe payments and an administration dashboard.",
+          "Built Node.js/Express.js APIs and MongoDB storage for rental bookings and data."
+        ]
+      }
+    ],
+    "education": [
       "Engineering Degree in Computer Science | ESPRIT, Tunis | 2022 - 2025",
-      "Bachelor's Degree in Computer Science | ITBS, Nabeul | 2019 - 2022",
+      "Bachelor's Degree in Computer Science | ITBS, Nabeul | 2019 - 2022"
     ],
-    certifications:
-      "MuleSoft Developer - Salesforce (2023) | Database Foundations - Oracle (2021) | Java Foundations - Oracle (2021)",
-    languages:
-      "Arabic - Native | French - Full Professional Proficiency | English - Full Professional Proficiency",
+    "certifications": "MuleSoft Developer - Salesforce (2023) | Database Foundations - Oracle (2021) | Java Foundations - Oracle (2021)",
+    "languages": "Arabic - Native | French - Full Professional Proficiency | English - Full Professional Proficiency"
   },
-  fr: {
-    languageName: "Français",
-    downloadLabel: "Télécharger le CV français",
-    title: "Consultant Java Full Stack",
-    location: "Tunis, Tunisie",
-    labels: {
-      profile: "Profil professionnel",
-      skills: "Compétences techniques",
-      experience: "Expérience professionnelle",
-      projects: "Projets",
-      education: "Formation, certifications et langues",
-      certifications: "Certifications",
-      languages: "Langues",
+  "fr": {
+    "languageName": "Français",
+    "downloadLabel": "Télécharger le CV français",
+    "title": "Ingénieur Full-Stack",
+    "location": "Tunis, Tunisie",
+    "labels": {
+      "profile": "PROFIL PROFESSIONNEL",
+      "skills": "COMPÉTENCES TECHNIQUES",
+      "experience": "EXPÉRIENCE PROFESSIONNELLE",
+      "projects": "PROJETS",
+      "education": "FORMATION, CERTIFICATIONS ET LANGUES",
+      "certifications": "Certifications",
+      "languages": "Langues"
     },
-    summary:
-      "Développeur Front-End / Full Stack avec plus de 4 ans d'expérience dans la conception d'applications web responsives et d'intégrations pour des clients internationaux des secteurs télécom, bancaire et retail. Expertise en Angular, React, Vue.js, TypeScript, JavaScript, API REST et Spring Boot. Expérience des portails à fort trafic, micro-frontends et interfaces back-office, en collaboration avec des équipes réparties en France, au Maroc, au Burkina Faso et en Libye. Développe actuellement une plateforme multilingue de support client fondée sur l'IA et le RAG.",
-    skills: [
-      sharedSkills[0],
-      { ...sharedSkills[1], label: "Back-End et API" },
-      { ...sharedSkills[2], label: "Données, IA et DevOps" },
+    "summary": "Ingénieur Full-Stack avec plus de 4 ans d'expérience dans le développement d'applications d'entreprise pour les secteurs bancaire, télécom et retail. Spécialisé en Java, Spring Boot, API REST, microservices, Angular, React, Next.js, Node.js, Kafka, SQL et CI/CD. Habitué à concevoir et livrer des applications web de bout en bout, du front-end aux intégrations back-end sécurisées et scalables.",
+    "skills": [
+      {
+        "label": "Java et Back-End",
+        "items": [
+          "Java",
+          "Spring Boot",
+          "API REST",
+          "microservices",
+          "BFF",
+          "Apache Kafka",
+          "architecture événementielle",
+          "TDD",
+          "JUnit",
+          "Mockito",
+          "JWT"
+        ]
+      },
+      {
+        "label": "Front-End",
+        "items": [
+          "Angular 9+",
+          "React.js",
+          "Next.js",
+          "TypeScript",
+          "RxJS",
+          "JavaScript ES6+",
+          "HTML5",
+          "CSS3",
+          "design responsive",
+          "micro-frontends"
+        ]
+      },
+      {
+        "label": "Données et DevOps",
+        "items": [
+          "PostgreSQL",
+          "MySQL",
+          "SQL Server",
+          "Elasticsearch",
+          "Redis",
+          "Docker",
+          "Kubernetes",
+          "Jenkins",
+          "CI/CD",
+          "Git",
+          "Keycloak"
+        ]
+      },
+      {
+        "label": "Technologies complémentaires",
+        "items": [
+          "Node.js",
+          "Vue.js",
+          "Nuxt.js",
+          "Liferay DXP (Client Extensions et workflows)",
+          "Python",
+          "RAG",
+          "recherche sémantique",
+          "Qlik Sense"
+        ]
+      }
     ],
-    experience: [
+    "experienceIntro": "Keyrus | 2022 - Aujourd’hui",
+    "experience": [
       {
-        role: "Développeur Java / Liferay",
-        company: "Keyrus - ATIB Bank, Libye",
-        period: "2026",
-        bullets: [
-          "Interlocuteur technique principal pour la refonte d'ATIB.LY ; coordination avec les parties prenantes et analystes métier.",
-          "Développement d'un microservice Spring Boot synchronisant les données financières de fournisseurs tiers via API REST ; extensions Liferay, thèmes et configuration CSP.",
-        ],
+        "role": "Développeur Full-Stack - Angular / Liferay / Spring Boot",
+        "company": "BEA (Banque Extérieure d'Algérie), Algérie",
+        "period": "2026 - en cours",
+        "bullets": [
+          "Contribution à la reconstruction du portail bancaire avec Angular et Liferay DXP, notamment les parcours de création client et les demandes de crédit et de carte.",
+          "Développement de services Java/Spring Boot et d'une API BFF pour relier le portail web à l'application mobile ; échanges événementiels entre microservices avec Kafka.",
+          "Intégration du SSO et de workflows de validation pour les demandes clients, avec des API REST sécurisées."
+        ]
       },
       {
-        role: "Développeur Front-End Nuxt.js / Vue.js",
-        company: "Keyrus - Maxit Orange Control Tower",
-        period: "2025",
-        bullets: [
-          "Contribution à Max It, plateforme déployée auprès de 8 filiales Orange et visant jusqu'à 80 M d'utilisateurs ; développement de modules back-office responsives en Nuxt.js/Vue.js avec Domain-Driven Design.",
-          "Conception d'intégrations micro-frontends et mise en place de l'authentification Keycloak, de l'internationalisation ainsi que de la gestion des rôles et permissions avec des équipes distribuées.",
-        ],
+        "role": "Développeur Full-Stack - React / Java / Spring Boot",
+        "company": "Keyrus - ATIB Bank, Libye",
+        "period": "2026",
+        "bullets": [
+          "Contribution à la refonte d'ATIB.LY, en coordination avec les parties prenantes et les analystes métier.",
+          "Développement d'un simulateur et d'un convertisseur liés aux crédits et aux créances pour permettre aux utilisateurs de réaliser des simulations financières et des conversions selon les besoins métier.",
+          "Développement de fonctionnalités React et de microservices Spring Boot, avec Kafka pour la communication événementielle entre services et des intégrations REST pour synchroniser les données financières ; TDD avec JUnit/Mockito et livraison d'extensions Liferay, thèmes et configuration CSP."
+        ]
       },
       {
-        role: "Développeur Full Stack React / Liferay DXP / Java",
-        company: "Keyrus - Maroc Telecom",
-        period: "2022 - 2025",
-        bullets: [
-          "Refonte d'iam.ma, portail de 30 M+ visiteurs mensuels ; amélioration des performances Lighthouse de 340 %.",
-          "Création de composants React réutilisables, de thèmes/templates Liferay personnalisés et d'intégrations Java/JSP pour des modules portail et e-commerce ; connexion du CMS aux services back-end et à plus de 50 API REST.",
-        ],
+        "role": "Développeur Full-Stack - React / Spring Boot / Liferay DXP",
+        "company": "Keyrus - Maroc Telecom",
+        "period": "2022 - 2025",
+        "bullets": [
+          "Refonte de iam.ma, portail de plus de 30 M de visiteurs mensuels, avec développement de fonctionnalités pour les plateformes web et mobile.",
+          "Développement de Client Extensions et de composants React réutilisables pour Liferay DXP, ainsi que de services Java Spring Boot.",
+          "Intégration de l'API de la passerelle de paiement CMI Maroc à Liferay Commerce via Spring Boot, avec suivi des transactions et des commandes.",
+          "Conception d'un BFF Gateway entre Liferay et l'application mobile, avec des intégrations sécurisées vers plus de 50 API REST."
+        ]
       },
       {
-        role: "Développeur Full Stack - Système POS",
-        company: "Keyrus - Orange Retail",
-        period: "2024 - 2025",
-        bullets: [
-          "Conception d'API REST pour transactions temps réel, stocks et paiements ; tests d'intégration, débogage et pipelines CI/CD Jenkins.",
-          "Développement et intégration des parcours d'encaissement et de gestion des stocks ; collaboration avec les équipes front-end, back-end et métier pour fiabiliser les échanges.",
-        ],
+        "role": "Développeur Full-Stack - Angular / Liferay",
+        "company": "Keyrus - Wafacash",
+        "period": "2025",
+        "bullets": [
+          "Développement de workflows pour une application B2B Liferay DXP dédiée aux opérations des partenaires de Wafacash autour des services de transfert d'argent.",
+          "Développement d'interfaces Angular pour les tableaux de bord partenaires et contribution aux applications web internes basées sur Liferay DXP."
+        ]
       },
       {
-        role: "Développeur Angular / Spring Boot",
-        company: "Keyrus - Orange Burkina Faso",
-        period: "2022 - 2025",
-        bullets: [
-          "Construction d'un back-office avec contrôle d'accès par rôles, outils d'administration et intégration des services back-end.",
-          "Création de composants Angular réutilisables, consommation d'API Spring Boot et gestion des formulaires, validations et habilitations utilisateurs.",
-        ],
+        "role": "Développeur Full-Stack - Nuxt.js / Quarkus",
+        "company": "Keyrus - Max It Orange Control Tower",
+        "period": "2025",
+        "bullets": [
+          "Contribution à une plateforme multi-tenant conçue pour évoluer sur 7 marchés internationaux de la région MEA, avec modules back-office responsives et micro-frontends.",
+          "Développement de fonctionnalités Nuxt.js, intégration de KrakenD API Gateway et de services Quarkus, Keycloak, internationalisation, rôles et permissions dans une équipe distribuée."
+        ]
       },
       {
-        role: "Développeur Front-End - Tableau de bord BI",
-        company: "Keyrus",
-        period: "2022 - 2025",
-        bullets: [
-          "Intégration de visualisations Qlik Sense dans une interface web via la Mashup API.",
-          "Conception de tableaux de bord responsives et de filtres interactifs afin de faciliter l'analyse et le suivi des indicateurs métier.",
-        ],
+        "role": "Développeur Full-Stack - Angular / Spring Boot",
+        "company": "Keyrus - Orange Retail",
+        "period": "2024 - 2025",
+        "bullets": [
+          "Conception de services Spring Boot event-driven avec Kafka pour les transactions, stocks et paiements ; tests JUnit/Mockito et support des pipelines Jenkins CI/CD.",
+          "Développement de parcours de caisse et de gestion des stocks avec Angular, intégration d'API REST et collaboration avec les équipes métier."
+        ]
       },
       {
-        role: "Stagiaire Développeur Full Stack",
-        company: "ESPADA",
-        period: "fév. 2022 - juin 2022",
-        bullets: [
-          "Développement d'un ERP Laravel/jQuery/Bootstrap et de tableaux de bord Talend/Chart.js pour le reporting métier.",
-          "Modélisation des données MySQL, développement des modules de gestion et réalisation de traitements ETL pour alimenter les indicateurs de reporting.",
-        ],
+        "role": "Développeur Full-Stack - Angular / Spring Boot",
+        "company": "Keyrus - Orange Burkina Faso",
+        "period": "2022 - 2025",
+        "bullets": [
+          "Création d'une application back-office avec contrôle d'accès par rôles, outils d'administration et intégrations de services back-end.",
+          "Développement de composants Angular réutilisables et d'API Spring Boot, formulaires, règles de validation et permissions utilisateurs."
+        ]
       },
       {
-        role: "Stagiaire Développeur Web",
-        company: "Hammamet Informatique Services",
-        period: "juin 2021 - août 2021",
-        bullets: [
-          "Création d'une plateforme de livraison React.js/Firebase et intégration de notifications automatisées via WhatsApp Business API.",
-          "Développement des interfaces de suivi des commandes, authentification des utilisateurs et synchronisation des données en temps réel avec Firebase.",
-        ],
+        "role": "Stagiaire Développeur Full-Stack",
+        "company": "ESPADA",
+        "period": "fév. 2022 - juin 2022",
+        "bullets": [
+          "Développement d'un ERP avec Laravel, jQuery et Bootstrap, conception de la base MySQL et création de traitements ETL pour automatiser la préparation des données de reporting."
+        ]
       },
+      {
+        "role": "Stagiaire Développeur Web",
+        "company": "Hammamet Informatique Services",
+        "period": "juin 2021 - août 2021",
+        "bullets": [
+          "Développement d'une plateforme de livraison avec React.js et Firebase, intégrant le suivi des commandes, l'authentification OAuth 2.0 via Google et les notifications WhatsApp Business."
+        ]
+      }
     ],
-    projects: [
+    "projects": [
       {
-        name: "Plateforme IA/RAG de support client et recherche sémantique",
-        period: "2026 - en cours",
-        bullets: [
-          "Conception d'une plateforme multilingue avec ingestion documentaire, découpage, embeddings, recherche vectorielle et génération de réponses contextuelles en arabe, français et anglais.",
-          "Pipelines Spring Boot/Python avec Elasticsearch et Redis ; intégration de Groq API, Hugging Face et ONNX Runtime ; catégorisation et priorisation automatiques des tickets ; conteneurisation Docker.",
-        ],
+        "name": "Plateforme IA/RAG de support client et recherche sémantique",
+        "period": "2026 - en cours",
+        "bullets": [
+          "Conception d'un flux multilingue d'ingestion et de recherche : traitement documentaire, découpage, embeddings et recherche vectorielle pour répondre en arabe, français et anglais.",
+          "Développement de pipelines Spring Boot/Python avec Kafka, Elasticsearch et Redis, intégrant Groq API, Hugging Face et ONNX Runtime.",
+          "Conteneurisation des services avec Docker et Kubernetes ; projet envisagé pour Maroc Telecom, sous réserve de confirmation du client."
+        ]
       },
       {
-        name: "Plateforme web de location de voitures",
-        period: "déc. 2020 - janv. 2021",
-        bullets: [
-          "Application React/Redux, Node.js, Express.js et MongoDB avec recherche de véhicules, authentification JWT, paiements Stripe et tableau de bord d'administration.",
-        ],
-      },
-      {
-        name: "Système de gestion de bibliothèque",
-        period: "mars 2021 - avr. 2021",
-        bullets: [
-          "Application desktop Java Swing/MySQL en architecture MVC pour gérer livres, adhérents, emprunts et dates d'échéance.",
-        ],
-      },
+        "name": "Plateforme web de location de voitures",
+        "period": "déc. 2020 - janv. 2021",
+        "bullets": [
+          "Développement d'une application React/Redux avec authentification JWT, paiements Stripe et tableau de bord d'administration.",
+          "API Node.js/Express.js et stockage MongoDB pour gérer les réservations et les données de location."
+        ]
+      }
     ],
-    education: [
+    "education": [
       "Diplôme d'ingénieur en informatique | ESPRIT, Tunis | 2022 - 2025",
-      "Licence en informatique | ITBS, Nabeul | 2019 - 2022",
+      "Licence en informatique | ITBS, Nabeul | 2019 - 2022"
     ],
-    certifications:
-      "MuleSoft Developer - Salesforce (2023) | Database Foundations - Oracle (2021) | Java Foundations - Oracle (2021)",
-    languages:
-      "Arabe - langue maternelle | Français - maîtrise professionnelle complète | Anglais - maîtrise professionnelle complète",
-  },
+    "certifications": "MuleSoft Developer - Salesforce (2023) | Database Foundations - Oracle (2021) | Java Foundations - Oracle (2021)",
+    "languages": "Arabe - langue maternelle | Français - maîtrise professionnelle complète | Anglais - maîtrise professionnelle complète"
+  }
 } as const;
 
 const cvFiles: Record<Language, string> = {
@@ -436,6 +497,15 @@ export function ResumeClient() {
                   <ExternalLink className="size-4" aria-hidden="true" />
                   Portfolio
                 </a>
+                <a
+                  href="https://github.com/khaliljammazi"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 hover:text-white"
+                >
+                  <Github className="size-4" aria-hidden="true" />
+                  GitHub
+                </a>
               </div>
             </div>
           </header>
@@ -466,6 +536,7 @@ export function ResumeClient() {
 
             <section>
               <SectionTitle icon={BriefcaseBusiness}>{cv.labels.experience}</SectionTitle>
+              <p className="mb-5 text-sm italic text-[hsl(var(--muted-foreground))]">{cv.experienceIntro}</p>
               <div className="relative space-y-7 before:absolute before:bottom-2 before:left-[7px] before:top-2 before:w-px before:bg-[hsl(var(--border))]">
                 {cv.experience.map((job) => (
                   <div key={`${job.role}-${job.company}-${job.period}`} className="relative pl-7">
