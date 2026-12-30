@@ -25,7 +25,7 @@ export default function ProjectDetailClient({ project, nextProject }: Props) {
       <section className="relative h-[55vh] md:h-[70vh] overflow-hidden">
         {project.visual ? (
           <ProjectVisual type={project.visual} title={project.title} className="absolute inset-0 h-full" />
-        ) : (
+        ) : project.image ? (
           <Image
             src={project.image}
             alt={project.title}
@@ -34,7 +34,7 @@ export default function ProjectDetailClient({ project, nextProject }: Props) {
             className={project.imageFit === "contain" ? "object-contain bg-white" : "object-cover"}
             priority
           />
-        )}
+        ) : null}
         {/* Gradient overlays */}
         <div className="absolute inset-0 bg-gradient-to-t from-[hsl(var(--background))] via-black/40 to-black/20" />
         <div className="absolute inset-0 bg-gradient-to-r from-black/30 to-transparent" />
@@ -286,7 +286,7 @@ export default function ProjectDetailClient({ project, nextProject }: Props) {
               <div className="relative w-16 h-16 md:w-20 md:h-20 rounded-xl overflow-hidden flex-shrink-0">
                 {nextProject.visual ? (
                   <ProjectVisual type={nextProject.visual} title={nextProject.title} className="h-full group-hover:scale-110 transition-transform duration-500" />
-                ) : (
+                ) : nextProject.image ? (
                   <Image
                     src={nextProject.image}
                     alt={nextProject.title}
@@ -294,7 +294,7 @@ export default function ProjectDetailClient({ project, nextProject }: Props) {
                     sizes="(min-width: 768px) 80px, 64px"
                     className={`${nextProject.imageFit === "contain" ? "object-contain bg-white" : "object-cover"} group-hover:scale-110 transition-transform duration-500`}
                   />
-                )}
+                ) : null}
               </div>
               <div>
                 <p className="font-bold text-lg md:text-xl text-[hsl(var(--foreground))] group-hover:text-[var(--secondary)] transition-colors">

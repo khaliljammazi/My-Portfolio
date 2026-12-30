@@ -2,7 +2,7 @@ import { ImageResponse } from 'next/og'
 
 export const runtime = 'edge'
 
-export const alt = 'Jammazi Khalil - Full-Stack Developer'
+export const alt = 'Jammazi Khalil - Full-Stack Engineer'
 export const size = {
   width: 1200,
   height: 630,
@@ -72,7 +72,7 @@ export default async function Image() {
             marginBottom: 32,
           }}
         >
-          Full-Stack Developer & Software Engineer
+          Full-Stack Engineer & Software Engineer
         </div>
 
         {/* Tech Stack */}
@@ -83,7 +83,7 @@ export default async function Image() {
             marginTop: 24,
           }}
         >
-          {['React', 'Next.js', 'Vue.js', 'TypeScript', 'Node.js'].map((tech) => (
+          {['React', 'Angular', 'Spring Boot', 'Java', 'TypeScript'].map((tech) => (
             <div
               key={tech}
               style={{

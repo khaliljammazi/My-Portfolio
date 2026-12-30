@@ -1,44 +1,53 @@
 {
   "@context": "https://schema.org",
   "@type": "Person",
-  "name": "Jammazi Khalil",
+  "name": "Mohamed Khalil Jammazi",
   "url": "https://khalil-jammazi.vercel.app",
   "image": "https://khalil-jammazi.vercel.app/img/avatar.jpg",
   "sameAs": [
     "https://github.com/khaliljammazi",
-    "https://linkedin.com/in/jammazikhalil",
+    "https://www.linkedin.com/in/khalil-jammazi/",
     "https://twitter.com/jammazikhalil"
   ],
-  "jobTitle": "Full-Stack Developer",
+  "jobTitle": "Full-Stack Engineer",
   "worksFor": {
     "@type": "Organization",
-    "name": "Freelance"
+    "name": "BEA (Banque Extérieure d'Algérie)"
   },
-  "description": "Passionate full-stack developer specializing in React, Next.js, Vue.js, and modern web technologies. Building scalable applications with clean, maintainable code.",
+  "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "ESPRIT, Tunis"
+  },
+  "description": "Full-Stack Engineer with 4+ years of experience building enterprise web applications in banking, telecom, and retail.",
   "knowsAbout": [
     "React",
-    "Next.js",
-    "Vue.js",
-    "Nuxt.js",
     "Angular",
+    "Next.js",
+    "Nuxt.js",
+    "Vue.js",
     "TypeScript",
     "JavaScript",
+    "Java",
+    "Spring Boot",
+    "Apache Kafka",
+    "Liferay DXP",
+    "Keycloak",
     "Node.js",
+    "REST APIs",
+    "Docker",
+    "Kubernetes",
     "MongoDB",
     "PostgreSQL",
-    "Docker",
-    "Python",
-    "Tailwind CSS",
-    "Git",
+    "Elasticsearch",
+    "Redis",
+    "Qlik Sense",
+    "AI/RAG",
     "Web Development",
     "Full-Stack Development"
   ],
-  "alumniOf": {
-    "@type": "EducationalOrganization",
-    "name": "Your University Name"
-  },
   "address": {
     "@type": "PostalAddress",
+    "addressLocality": "Tunis",
     "addressCountry": "TN"
   }
 }

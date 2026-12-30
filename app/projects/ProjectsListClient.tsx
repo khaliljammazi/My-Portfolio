@@ -64,8 +64,8 @@ export default function ProjectsListClient() {
             All Projects
           </h1>
           <p className="text-lg text-[hsl(var(--muted-foreground))] max-w-2xl mx-auto">
-            Explore my portfolio of web development projects, from enterprise
-            applications to innovative  apps.
+            Explore my portfolio of projects, from enterprise platforms and
+            AI/RAG systems to interactive web experiences.
           </p>
         </motion.div>
 
@@ -175,7 +175,7 @@ export default function ProjectsListClient() {
                   <div className="relative aspect-[16/10] overflow-hidden">
                     {project.visual ? (
                       <ProjectVisual type={project.visual} title={project.title} className="h-full transition-transform duration-500 group-hover:scale-105" />
-                    ) : (
+                    ) : project.image ? (
                       <Image
                         src={project.image}
                         alt={project.title}
@@ -183,7 +183,7 @@ export default function ProjectsListClient() {
                         sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 90vw"
                         className={`${project.imageFit === "contain" ? "object-contain bg-white" : "object-cover"} transition-transform duration-500 group-hover:scale-110`}
                       />
-                    )}
+                    ) : null}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                     
                     {/* Featured Badge */}

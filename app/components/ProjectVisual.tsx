@@ -39,6 +39,36 @@ const visualCopy: Record<ProjectVisualType, {
     metricLabel: "interactive monitoring",
     nodes: ["Web interface", "Mashup API", "Qlik Sense", "Business data"],
   },
+  bankingPortal: {
+    eyebrow: "DIGITAL BANKING",
+    metric: "SSO",
+    metricLabel: "secure customer journeys",
+    nodes: ["Angular portal", "Liferay DXP", "BFF API", "Kafka microservices"],
+  },
+  ai: {
+    eyebrow: "AI / RAG PLATFORM",
+    metric: "RAG",
+    metricLabel: "multilingual semantic search",
+    nodes: ["Spring Boot / Python", "Kafka pipelines", "Elasticsearch + Redis", "Groq / Hugging Face"],
+  },
+  retail: {
+    eyebrow: "RETAIL OPERATIONS",
+    metric: "Kafka",
+    metricLabel: "event-driven flows",
+    nodes: ["Angular checkout", "Spring Boot APIs", "Kafka events", "Jenkins CI/CD"],
+  },
+  backoffice: {
+    eyebrow: "BACK-OFFICE PLATFORM",
+    metric: "RBAC",
+    metricLabel: "role-based access",
+    nodes: ["Angular UI", "Spring Boot APIs", "Role permissions", "Admin tools"],
+  },
+  webapp: {
+    eyebrow: "FULL-STACK WEB APP",
+    metric: "JWT",
+    metricLabel: "auth & payments",
+    nodes: ["React / Redux", "Node / Express", "MongoDB", "Stripe payments"],
+  },
 };
 
 export function ProjectVisual({ type, title, className = "" }: Props) {

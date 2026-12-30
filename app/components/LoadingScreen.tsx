@@ -77,7 +77,7 @@ export function LoadingScreen() {
               transition={{ delay: 0.55, duration: 0.4 }}
               className="text-xs text-[hsl(var(--muted-foreground))] tracking-widest uppercase"
             >
-              Full-Stack Developer
+              Full-Stack Engineer
             </motion.p>
 
           </div>

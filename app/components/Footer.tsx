@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Github, Linkedin, Mail, Twitter } from "lucide-react";
+import { Github, Linkedin, Mail } from "lucide-react";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -19,7 +19,7 @@ export function Footer() {
 
   const socialLinks = [
     { icon: Github, href: "https://github.com/khaliljammazi", label: "GitHub" },
-    { icon: Linkedin, href: "https://www.linkedin.com/in/jammazi-mohamed-khalil-440a83119/", label: "LinkedIn" },
+    { icon: Linkedin, href: "https://www.linkedin.com/in/khalil-jammazi/", label: "LinkedIn" },
     { icon: Mail, href: "mailto:khalil.jammazi366@gmail.com", label: "Email" },
   ];
 
@@ -40,7 +40,7 @@ export function Footer() {
               Khalil Jammazi
             </h3>
             <p className="text-[hsl(var(--muted-foreground))] text-xs md:text-sm max-w-xs mx-auto md:mx-0">
-              Full-stack developer passionate about creating beautiful and functional web applications.
+              Full-Stack Engineer building scalable enterprise web applications in banking, telecom, and retail.
             </p>
           </div>
 

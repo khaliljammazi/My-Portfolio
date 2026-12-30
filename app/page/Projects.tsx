@@ -16,7 +16,19 @@ function projectCategory(tags: string[]) {
   const stack = tags.join(" ").toLowerCase();
   if (stack.includes("react native") || stack.includes("expo")) return "Mobile";
   if (stack.includes("qlik") || stack.includes("d3")) return "Data";
-  if (stack.includes("node") || stack.includes("java") || stack.includes("mongo") || stack.includes("postgres")) return "Full Stack";
+  if (
+    stack.includes("node") ||
+    stack.includes("java") ||
+    stack.includes("spring") ||
+    stack.includes("kafka") ||
+    stack.includes("python") ||
+    stack.includes("liferay") ||
+    stack.includes("angular") ||
+    stack.includes("mongo") ||
+    stack.includes("postgres")
+  ) {
+    return "Full Stack";
+  }
   return "Frontend";
 }
 
@@ -84,7 +96,7 @@ export default function Projects() {
                 <Link href={`/projects/${project.slug}`} className="project-cover-image" tabIndex={-1} aria-hidden="true">
                   {project.visual ? (
                     <ProjectVisual type={project.visual} title={project.title} className="h-full" />
-                  ) : (
+                  ) : project.image ? (
                     <Image
                       src={project.image}
                       alt=""
@@ -92,7 +104,7 @@ export default function Projects() {
                       sizes="(max-width: 640px) 82vw, (max-width: 1024px) 60vw, 520px"
                       className={project.imageFit === "contain" ? "object-contain bg-white" : "object-cover"}
                     />
-                  )}
+                  ) : null}
                   <div className="project-cover-shade" />
                   <span className="project-year">{project.year}</span>
                 </Link>

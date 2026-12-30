@@ -24,25 +24,35 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL('https://khalil-jammazi.vercel.app'),
   title: {
-    default: "Mohamed Khalil Jammazi | Front-End & Full-Stack Developer",
+    default: "Mohamed Khalil Jammazi | Full-Stack Engineer",
     template: "%s | Mohamed Khalil Jammazi"
   },
-  description: "Front-end and full-stack developer with 4+ years of experience building high-traffic telecom portals, micro-frontends, banking integrations, and enterprise applications.",
+  description: "Full-Stack Engineer with 4+ years of experience building enterprise web applications in banking, telecom, and retail — React, Angular, Nuxt.js, Java, Spring Boot, Kafka, and Liferay DXP.",
   keywords: [
     "Mohamed Khalil Jammazi",
-    "Full-Stack Developer",
+    "Full-Stack Engineer",
     "Software Engineer",
     "React Developer",
+    "Angular Developer",
     "Next.js Developer",
     "Vue.js Developer",
+    "Java Developer",
+    "Spring Boot Developer",
     "TypeScript",
     "JavaScript",
     "Web Development",
     "Frontend Developer",
     "Backend Developer",
     "Node.js",
+    "Apache Kafka",
+    "Liferay DXP",
+    "Keycloak",
+    "Docker",
+    "Kubernetes",
     "MongoDB",
     "PostgreSQL",
+    "REST APIs",
+    "AI/RAG",
     "Freelance Developer",
     "Portfolio"
   ],
@@ -64,22 +74,22 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://khalil-jammazi.vercel.app",
-    title: "Mohamed Khalil Jammazi | Front-End & Full-Stack Developer",
-    description: "Enterprise web case studies across telecom, banking, retail, analytics, and scalable platform engineering.",
+    title: "Mohamed Khalil Jammazi | Full-Stack Engineer",
+    description: "Enterprise web engineering across banking, telecom, retail, analytics, and AI/RAG platforms.",
     siteName: "Mohamed Khalil Jammazi Portfolio",
     images: [
       {
         url: "/img/avatar.jpg",
         width: 1200,
         height: 630,
-        alt: "Mohamed Khalil Jammazi - Front-End and Full-Stack Developer",
+        alt: "Mohamed Khalil Jammazi - Full-Stack Engineer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mohamed Khalil Jammazi | Front-End & Full-Stack Developer",
-    description: "Enterprise web development across telecom, banking, retail, analytics, and AI-assisted platforms.",
+    title: "Mohamed Khalil Jammazi | Full-Stack Engineer",
+    description: "Enterprise web engineering across banking, telecom, retail, analytics, and AI/RAG platforms.",
     images: ["/img/avatar.jpg"],
     creator: "@jammazikhalil",
   },
@@ -99,8 +109,6 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth">
       <head>
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-        <link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="manifest" href="/manifest.json" />
         <meta name="theme-color" content="#8b5cf6" />
         <script
@@ -114,17 +122,24 @@ export default function RootLayout({
               "image": "https://khalil-jammazi.vercel.app/img/avatar.jpg",
               "sameAs": [
                 "https://github.com/khaliljammazi",
-                "https://linkedin.com/in/jammazikhalil",
+                "https://www.linkedin.com/in/khalil-jammazi/",
                 "https://twitter.com/jammazikhalil"
               ],
-              "jobTitle": "Full-Stack Developer",
+              "jobTitle": "Full-Stack Engineer",
               "worksFor": {
                 "@type": "Organization",
-                "name": "Freelance"
+                "name": "BEA (Banque Extérieure d'Algérie)"
               },
-              "description": "Front-end and full-stack developer building high-traffic portals, micro-frontends, banking integrations, and enterprise applications.",
+              "alumniOf": {
+                "@type": "CollegeOrUniversity",
+                "name": "ESPRIT, Tunis"
+              },
+              "description": "Full-Stack Engineer building high-traffic portals, digital banking platforms, micro-frontends, and API-driven enterprise applications.",
               "knowsAbout": [
-                "React", "Next.js", "Vue.js", "TypeScript", "JavaScript", "Node.js", "MongoDB", "PostgreSQL"
+                "React", "Angular", "Next.js", "Nuxt.js", "Vue.js", "TypeScript", "JavaScript",
+                "Java", "Spring Boot", "Apache Kafka", "Liferay DXP", "Keycloak",
+                "Node.js", "REST APIs", "Docker", "Kubernetes",
+                "MongoDB", "PostgreSQL", "Elasticsearch", "Redis", "Qlik Sense", "AI/RAG"
               ]
             })
           }}

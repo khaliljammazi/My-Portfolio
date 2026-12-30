@@ -181,12 +181,13 @@ const content = {
     ],
     "projects": [
       {
-        "name": "AI/RAG Customer Support and Semantic Search Platform",
+        "name": "AI/RAG E-Commerce Assistant and Recommendation Platform | Maroc Telecom",
         "period": "2026 - In Progress",
         "bullets": [
-          "Designing multilingual ingestion and retrieval flows: document processing, chunking, embeddings and vector search for contextual answers in Arabic, French and English.",
-          "Building Spring Boot/Python pipelines with Kafka, Elasticsearch and Redis, integrating Groq API, Hugging Face and ONNX Runtime.",
-          "Containerizing services with Docker and Kubernetes; the personal project is currently in progress."
+          "Building an intelligent telecom e-commerce platform with a cited RAG assistant for Maroc Telecom's digital ecosystem.",
+          "Designed multilingual document ingestion and retrieval (613 documents, 17,909 chunks) with embeddings, Elasticsearch vector search and cited answers in Arabic, French and English.",
+          "Developed a Spring Boot BFF and AI services covering hybrid recommendations, roaming tariffs, order and support assistance, voice mode and a back-office product copilot.",
+          "Deployed with Docker Compose using GitHub Actions CI/CD, Nginx TLS, Prometheus/Grafana/Alertmanager monitoring and Playwright E2E tests."
         ]
       },
       {
@@ -370,12 +371,13 @@ const content = {
     ],
     "projects": [
       {
-        "name": "Plateforme IA/RAG de support client et recherche sémantique",
+        "name": "Plateforme IA/RAG e-commerce et recommandation | Maroc Telecom",
         "period": "2026 - en cours",
         "bullets": [
-          "Conception d'un flux multilingue d'ingestion et de recherche : traitement documentaire, découpage, embeddings et recherche vectorielle pour répondre en arabe, français et anglais.",
-          "Développement de pipelines Spring Boot/Python avec Kafka, Elasticsearch et Redis, intégrant Groq API, Hugging Face et ONNX Runtime.",
-          "Conteneurisation des services avec Docker et Kubernetes ; projet envisagé pour Maroc Telecom, sous réserve de confirmation du client."
+          "Développement d'une plateforme intelligente de e-commerce télécom avec assistant RAG cité pour l'écosystème digital de Maroc Telecom.",
+          "Conception d'un flux multilingue d'ingestion et de recherche (613 documents, 17 909 chunks) avec embeddings, recherche vectorielle Elasticsearch et réponses citées en arabe, français et anglais.",
+          "Développement d'un BFF Spring Boot et de services IA couvrant recommandations hybrides, tarifs roaming, assistance commande et support, mode vocal et copilote back-office.",
+          "Déploiement Docker Compose avec CI/CD GitHub Actions, Nginx TLS, supervision Prometheus/Grafana/Alertmanager et tests E2E Playwright."
         ]
       },
       {

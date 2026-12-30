@@ -48,7 +48,8 @@ export function Robot3D({ cursorPosition, onClick }: Robot3DProps) {
   }, [isPlaying]);
 
   useEffect(() => {
-    if (!containerRef.current) return;
+    const container = containerRef.current;
+    if (!container) return;
 
     // Scene setup
     const scene = new THREE.Scene();
@@ -63,7 +64,8 @@ export function Robot3D({ cursorPosition, onClick }: Robot3DProps) {
     });
     renderer.setSize(120, 120);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    containerRef.current.appendChild(renderer.domElement);
+    // Replace any stale canvas (e.g. from React Strict Mode re-mounts)
+    container.replaceChildren(renderer.domElement);
 
     // Lighting
     const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
@@ -270,9 +272,11 @@ export function Robot3D({ cursorPosition, onClick }: Robot3DProps) {
         }
       });
       renderer.dispose();
-      if (containerRef.current?.contains(renderer.domElement)) {
-        containerRef.current.removeChild(renderer.domElement);
+      renderer.forceContextLoss();
+      if (renderer.domElement.parentNode === container) {
+        container.removeChild(renderer.domElement);
       }
+      sceneRef.current = null;
     };
   }, []);
 

@@ -4,7 +4,7 @@ export type Project = {
   title: string;
   description: string;
   shortDescription: string;
-  image: string;
+  image?: string;
   imageFit?: "cover" | "contain";
   tags: string[];
   year: string;
@@ -19,120 +19,134 @@ export type Project = {
   overview?: string;
 };
 
-export type ProjectVisualType = "portal" | "microfrontends" | "banking" | "analytics";
+export type ProjectVisualType =
+  | "portal"
+  | "microfrontends"
+  | "banking"
+  | "analytics"
+  | "bankingPortal"
+  | "ai"
+  | "retail"
+  | "backoffice"
+  | "webapp";
 
 export const projects: Project[] = [
   {
     slug: "maroc-telecom-rebranding-2025",
     title: "Maroc Telecom Rebranding 2025",
-    shortDescription: "High-traffic telecom portal with a 340% Lighthouse performance improvement",
+    shortDescription: "Telecom portal redesign serving 30M+ monthly visitors with a BFF and 50+ REST APIs",
     description:
-      "Worked full stack on the Maroc Telecom digital redesign, delivering responsive customer experiences, Liferay components, Java integrations, and REST API connections across the high-traffic portal.",
+      "Contributed full-stack to the Maroc Telecom digital redesign (iam.ma), building React features, Liferay DXP Client Extensions, Spring Boot services, and secure REST integrations across the high-traffic portal.",
     overview:
-      "Contributed as a full-stack developer to the redesign of iam.ma, a portal serving 30M+ monthly visitors. The work covered React interfaces, Liferay DXP templates and extensions, Java/JSP development, and integration of more than 50 REST APIs with CMS and backend services.",
+      "Contributed as a full-stack developer to the redesign of iam.ma, a portal serving 30M+ monthly visitors. The work covered reusable React components and Liferay DXP Client Extensions, Java/Spring Boot services, integration of the CMI payment gateway into Liferay Commerce, and a BFF gateway between Liferay and the mobile app backed by 50+ secure REST APIs.",
     image: "/projects/maroc-telecom-homepage.png",
     imageFit: "contain",
-    tags: ["Liferay", "React", "JSP", "Java"],
+    tags: ["Liferay DXP", "React", "Spring Boot", "REST APIs"],
     year: "2025",
-    role: "Full-Stack Developer",
+    role: "Full-Stack Developer - React / Spring Boot / Liferay DXP",
     duration: "2022 - 2025",
     highlights: [
-      "Improved Lighthouse performance by 340%",
-      "Integrated 50+ REST APIs across portal experiences",
-      "Built reusable React components, Liferay templates, and Java/JSP integrations",
-      "Connected frontend experiences with CMS, backend services, and REST APIs",
-      "Supported a portal serving 30M+ monthly visitors",
+      "Redesigned iam.ma, serving 30M+ monthly visitors across web and mobile",
+      "Built Liferay DXP Client Extensions and reusable React components",
+      "Integrated the CMI payment gateway into Liferay Commerce via Spring Boot, tracking transactions and orders",
+      "Designed a BFF Gateway between Liferay and the mobile app with 50+ secure REST API integrations",
     ],
     liveUrl: "https://www.iam.ma",
     featured: true,
   },
-    {
+  {
+    slug: "bea-banking-portal",
+    title: "BEA Banking Portal Reconstruction",
+    shortDescription: "Digital banking portal with Angular, Liferay DXP, Kafka microservices and SSO",
+    description:
+      "Contributing to the reconstruction of BEA's banking portal with Angular and Liferay DXP, covering customer onboarding, loan and card requests, and secure Spring Boot integration services.",
+    overview:
+      "Part of the team rebuilding the BEA (Banque Extérieure d'Algérie) banking portal. The work covers Angular customer journeys for onboarding and loan and card requests, Liferay DXP, Java/Spring Boot services, a BFF API connecting the web portal to the mobile application, event-driven Kafka communication between microservices, and SSO with approval workflows.",
+    image: "/projects/bea-banking-portal.jpg",
+    imageFit: "contain",
+    tags: ["Angular", "Liferay DXP", "Spring Boot", "Kafka", "SSO"],
+    year: "2026",
+    role: "Full-Stack Developer - Angular / Liferay / Spring Boot",
+    duration: "2026 - Present",
+    highlights: [
+      "Rebuilding the banking portal with Angular and Liferay DXP",
+      "Building customer onboarding and loan and card-request journeys",
+      "Developing Java/Spring Boot services and a BFF API connecting the web portal to the mobile app",
+      "Using Kafka for event-driven communication between microservices",
+      "Integrating SSO and approval workflows through secure REST APIs",
+    ],
+    featured: true,
+  },
+  {
+    slug: "ai-rag-support-platform",
+    title: "Maroc Telecom AI/RAG E-Commerce Assistant",
+    shortDescription: "Cited RAG assistant, hybrid recommendations and back-office copilot for Maroc Telecom's e-commerce platform",
+    description:
+      "Keyrus x Maroc Telecom project: an intelligent telecom e-commerce platform combining Liferay Commerce, a Spring Boot BFF, hybrid AI recommendations, a cited RAG assistant, and a back-office product copilot.",
+    overview:
+      "Project in progress for Maroc Telecom's digital ecosystem. The platform extends Liferay DXP and Commerce with a Spring Boot BFF, a local ONNX embedding service (MiniLM) powering hybrid recommendations in Elasticsearch, a cited RAG pipeline over approved documents and structured web content (613 documents, 17,909 chunks), a customer assistant covering roaming tariffs, product guidance, guest checkout, order tracking and confirmation-gated support tickets, and an admin copilot that guides product creation through Liferay Headless Commerce. It is deployed with Docker Compose, GitHub Actions CI/CD, Nginx TLS, and Prometheus/Grafana/Alertmanager monitoring, with automated unit, RAG and Playwright end-to-end tests.",
+    image: "/projects/ai-rag-support-platform.png",
+    imageFit: "contain",
+    tags: ["Spring Boot", "RAG", "Elasticsearch", "Redis", "Liferay DXP", "ONNX"],
+    year: "2026",
+    role: "Full-Stack Developer – Maroc Telecom",
+    duration: "2026 - In Progress",
+    highlights: [
+      "Hybrid recommendation engine combining semantic similarity, popularity and anonymous-session signals with MMR diversity",
+      "Cited RAG pipeline indexing 613 documents and 17,909 chunks across PDFs, office files and approved Liferay web content",
+      "Customer assistant with cited roaming tariffs, product and plan guidance, guest-checkout help, order tracking, voice mode and confirmation-gated support tickets",
+      "Back-office product copilot with a 9-step guided workflow publishing products, SKUs, stock and images to Liferay Headless Commerce",
+      "Spring Boot 3.3 BFF with Caffeine caching, Bucket4j rate limiting, OAuth-secured Liferay APIs and CMI/Fatourati payment integration",
+      "GitHub Actions CI/CD, Docker Compose deployment, Nginx TLS reverse proxy, and Prometheus/Grafana/Alertmanager monitoring",
+      "Quality gates with JUnit, JaCoCo, Jest, RAG reindex validation and 19 Playwright end-to-end tests",
+    ],
+    featured: true,
+  },
+  {
     slug: "atib-bank-liferay-redesign",
     title: "ATIB Bank Portal Redesign",
-    shortDescription: "Banking portal integration with Liferay and a Spring Boot synchronization service",
+    shortDescription: "Banking portal redesign with React, Kafka microservices and Spring Boot integrations",
     description:
-      "Led the technical implementation of the ATIB.LY redesign, combining Liferay portal extensions with a Spring Boot integration service for third-party financial data.",
+      "Contributed to the redesign of ATIB.LY, building React features, Spring Boot microservices with Kafka, REST financial-data integrations, and Liferay extensions, themes and CSP configuration.",
     overview:
-      "Served as the lead technical contact for the banking portal redesign, coordinating with stakeholders and business analysts. Built the synchronization microservice and delivered Liferay extensions, themes, and Content Security Policy configuration.",
+      "Worked with stakeholders and business analysts on the ATIB.LY redesign in Libya. Built React features and Spring Boot microservices with Kafka for event-driven communication, REST integrations to synchronize financial data, credit and receivables simulation and conversion features, TDD with JUnit/Mockito, and Liferay extensions, themes and Content Security Policy configuration.",
     image: "/projects/atib-bank-homepage.png",
     imageFit: "contain",
-    tags: ["Java", "Spring Boot", "Liferay DXP", "REST APIs"],
+    tags: ["React", "Spring Boot", "Kafka", "Liferay DXP", "REST APIs"],
     year: "2026",
-    role: "Java / Liferay Developer",
+    role: "Full-Stack Developer - React / Java / Spring Boot",
     highlights: [
-      "Acted as the lead technical contact for the ATIB.LY redesign",
-      "Built a Spring Boot service to synchronize third-party financial data",
-      "Delivered Liferay extensions and portal themes",
-      "Configured Content Security Policy requirements",
+      "Contributed to the ATIB.LY redesign with stakeholders and business analysts",
+      "Built React features and Spring Boot microservices",
+      "Used Kafka for event-driven communication between services",
+      "Integrated REST APIs to synchronize financial data",
+      "Developed credit and receivables simulation and conversion features",
+      "Applied TDD with JUnit and Mockito, and delivered Liferay extensions, themes and CSP configuration",
     ],
     liveUrl: "https://atib.ly/home",
   },
   {
-    slug: "threejs-3d-landing-page",
-    title: "Three.js 3D Landing Page",
-    shortDescription: "Landing page 3D interactive of iphone 17 pro max",
-    description:
-      "Developed an interactive 3D landing page using Three.js to showcase the features of the iPhone 17 Pro Max. The page includes smooth animations, responsive design, and engaging user interactions to enhance the overall user experience.",
-    overview:
-      "A visually immersive product showcase built entirely in Three.js and vanilla JavaScript. The 3D iPhone model responds to scroll events, camera transitions highlight each product feature, and WebGL shaders create realistic glass and metal materials.",
-    image: "/projects/threejs-iphone-17-landing.png",
-    imageFit: "contain",
-    tags: ["Three.js", "JavaScript", "WebGL", "GSAP"],
-    year: "2024",
-    role: "Frontend & 3D Developer",
-    duration: "2 weeks",
-    highlights: [
-      "Real-time 3D iPhone 17 Pro Max model with PBR materials",
-      "Scroll-driven camera animations using GSAP ScrollTrigger",
-      "WebGL shaders for realistic metal and glass reflections",
-      "95+ Lighthouse performance score on Vercel",
-      "Fully responsive, with graceful fallback on low-end devices",
-    ],
-    liveUrl: "https://landing-page-mt.vercel.app",
-    featured: true,
-  },
-    {
     slug: "orange-max-it",
     title: "Maxit Orange Control Tower",
-    shortDescription: "Modular Nuxt.js back office designed for independent team releases",
+    shortDescription: "Multi-tenant Nuxt.js control tower scaling across 7 MEA markets",
     description:
-      "Built a responsive back-office platform for the Maxit Orange Control Tower using Nuxt.js and Vue.js, with clearly defined business and integration boundaries.",
+      "Built responsive back-office modules and micro-frontends for a multi-tenant platform, integrating Nuxt.js features, KrakenD API Gateway, Spring Boot services, and Keycloak.",
     overview:
-      "The platform uses Domain-Driven Design and a micro-frontend architecture so multiple teams can develop and release modules independently while preserving a coherent operator experience.",
+      "Contributed to a multi-tenant platform designed to scale across 7 international markets in the MEA region. Developed responsive back-office modules and micro-frontends with Nuxt.js, integrated the KrakenD API Gateway and Spring Boot services, and implemented localization, roles, and permissions with Keycloak in a distributed team.",
     image: "/projects/maxit-orange-control-tower.jpg",
     imageFit: "contain",
-    tags: ["Nuxt.js", "Vue.js", "TypeScript", "Micro-frontends"],
+    tags: ["Nuxt.js", "Spring Boot", "KrakenD", "Keycloak", "Micro-frontends"],
     year: "2025",
-    role: "Front-End Developer",
+    role: "Full-Stack Developer - Nuxt.js / Spring Boot",
     highlights: [
-      "Built a responsive back-office platform with Nuxt.js and Vue.js",
-      "Applied Domain-Driven Design to organize business capabilities",
-      "Defined integration boundaries with business analysts",
-      "Designed a micro-frontend architecture for modular releases",
+      "Multi-tenant platform designed for 7 international markets in the MEA region",
+      "Responsive back-office modules and micro-frontends",
+      "Nuxt.js features with KrakenD API Gateway and Spring Boot services",
+      "Localization, roles and permissions with Keycloak",
+      "Delivered within a distributed team",
     ],
   },
-    {
-    slug: "wafacash-transfer-money",
-    title: "Wafacash Transfer Money",
-    shortDescription: "Full-stack money-transfer experience connecting CMI and Maroc Telecom services",
-    description:
-      "Developed Wafacash's digital money-transfer experience, integrating CMI and Maroc Telecom APIs with custom Liferay workflows, themes, and extensions.",
-    overview:
-      "Built full-stack capabilities for Wafacash's online money-transfer journey. The work connected CMI payment services, implemented transfer workflows in Liferay, and delivered custom themes and extensions for a consistent, maintainable customer experience.",
-    image: "/projects/wafacash-transfer-money.png",
-    imageFit: "contain",
-    tags: ["Liferay DXP", "Java", "REST APIs", "CMI"],
-    year: "2025",
-    role: "Full-Stack / Liferay Developer",
-    highlights: [
-      "Integrated CMI APIs for payment and money-transfer operations",
-      "Connected Maroc Telecom services through REST API integrations",
-      "Created and configured Liferay workflows for transfer journeys",
-      "Developed custom Liferay themes and extensions",
-      "Delivered responsive desktop and mobile transfer experiences",
-    ],
-  },
-   {
+  {
     slug: "omniflow",
     title: "Omniflow CX - Maxit Orange",
     shortDescription: "All-in-one digital platform supporting Maxit Orange's move toward the Super App model",
@@ -154,7 +168,48 @@ export const projects: Project[] = [
     liveUrl: "https://omniflow.cx/",
     featured: true,
   },
-    {
+  {
+    slug: "wafacash-transfer-money",
+    title: "Wafacash B2B Partner Portal",
+    shortDescription: "B2B Liferay DXP partner workflows and Angular dashboards for money-transfer operations",
+    description:
+      "Developed Liferay DXP workflows for Wafacash's B2B partner application and built Angular interfaces for partner dashboards and internal web applications.",
+    overview:
+      "Worked on a B2B Liferay DXP application supporting Wafacash's corporate partner operations around money-transfer services. Developed partner workflows, built Angular interfaces for partner dashboards, and contributed to internal web applications built on Liferay DXP.",
+    image: "/projects/wafacash-transfer-money.png",
+    imageFit: "contain",
+    tags: ["Liferay DXP", "Angular", "Workflows", "B2B"],
+    year: "2025",
+    role: "Full-Stack Developer - Angular / Liferay",
+    highlights: [
+      "Developed workflows for a Liferay DXP B2B application supporting Wafacash's corporate partner operations",
+      "Built Angular interfaces for partner dashboards",
+      "Contributed to internal web applications built on Liferay DXP",
+      "Focused on money-transfer services for partners",
+    ],
+  },
+  {
+    slug: "orange-burkina-faso-backoffice",
+    title: "Orange Burkina Faso Back-Office",
+    shortDescription: "Role-based back-office platform built with Angular and Spring Boot APIs",
+    description:
+      "Created a role-based back-office application with Angular and Spring Boot, including reusable components, forms, validation rules, admin tools, and user permissions.",
+    overview:
+      "Created a back-office application for Orange Burkina Faso featuring role-based access control, administration tools, and backend service integrations. Developed reusable Angular components, Spring Boot APIs, forms, validation rules, and user permissions end to end.",
+    image: "/projects/orange-burkina-faso-backoffice.png",
+    imageFit: "contain",
+    tags: ["Angular", "Spring Boot", "REST APIs", "RBAC"],
+    year: "2022 - 2025",
+    role: "Full-Stack Developer - Angular / Spring Boot",
+    duration: "2022 - 2025",
+    highlights: [
+      "Back-office application with role-based access control",
+      "Reusable Angular components, forms and validation rules",
+      "Spring Boot APIs and backend service integrations",
+      "Administration tools and user permissions",
+    ],
+  },
+  {
     slug: "embedded-bi-dashboard",
     title: "Embedded BI Dashboard",
     shortDescription: "Royal Air Maroc analytics and KPI monitoring embedded through the Qlik Sense Mashup API",
@@ -175,25 +230,47 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "e-commerce-platform",
-    title: "E-Commerce Platform",
-    shortDescription: "High-performance commerce platform with secure payments and inventory management",
+    slug: "car-rental-platform",
+    title: "Car Rental Web Platform",
+    shortDescription: "React/Redux booking platform with JWT auth, Stripe payments and an admin dashboard",
     description:
-      "Developed a scalable e-commerce platform using Next.js and Node.js, featuring a seamless shopping experience, secure payment integration, and advanced product management capabilities.",
+      "Developed a React/Redux car-rental application with JWT authentication, Stripe payments, an administration dashboard, and Node.js/Express APIs backed by MongoDB.",
     overview:
-      "A full-stack e-commerce solution built from the ground up with a focus on conversion rate optimization, performance, and scalability. Features a clean storefront, real-time inventory, Stripe checkout, and a powerful admin dashboard.",
-    image:
-      "https://images.unsplash.com/photo-1557821552-17105176677c?w=800&h=600&fit=crop&q=80",
-    tags: ["Next.js", "Node.js", "MongoDB", "Stripe"],
-    year: "2023",
+      "A full-stack car-rental platform built with React/Redux on the front end and Node.js/Express.js with MongoDB on the back end. It covers rental bookings, JWT authentication, Stripe payments, and an administration dashboard for managing rentals and data.",
+    tags: ["React", "Redux", "Node.js", "Express", "MongoDB", "Stripe"],
+    year: "2021",
     role: "Full-Stack Developer",
-    duration: "3 months",
+    duration: "Dec 2020 - Jan 2021",
+    visual: "webapp",
     highlights: [
-      "+250% conversion rate increase vs. the legacy platform",
-      "Secure Stripe payment integration with webhook event handling",
-      "Real-time inventory management and low-stock alerts",
-      "Admin dashboard with sales analytics and order management",
-      "SSG + ISR for sub-second page loads on product listings",
+      "React/Redux application with JWT authentication",
+      "Stripe payments integration",
+      "Administration dashboard for managing rentals",
+      "Node.js/Express.js APIs with MongoDB storage for bookings",
     ],
-  }
+  },
+  {
+    slug: "threejs-3d-landing-page",
+    title: "Three.js 3D Landing Page",
+    shortDescription: "Interactive 3D landing page for the iPhone 17 Pro Max",
+    description:
+      "Developed an interactive 3D landing page using Three.js to showcase the features of the iPhone 17 Pro Max. The page includes smooth animations, responsive design, and engaging user interactions to enhance the overall user experience.",
+    overview:
+      "A visually immersive product showcase built entirely in Three.js and vanilla JavaScript. The 3D iPhone model responds to scroll events, camera transitions highlight each product feature, and WebGL shaders create realistic glass and metal materials.",
+    image: "/projects/threejs-iphone-17-landing.png",
+    imageFit: "contain",
+    tags: ["Three.js", "JavaScript", "WebGL", "GSAP"],
+    year: "2024",
+    role: "Frontend & 3D Developer",
+    duration: "2 weeks",
+    highlights: [
+      "Real-time 3D iPhone 17 Pro Max model with PBR materials",
+      "Scroll-driven camera animations using GSAP ScrollTrigger",
+      "WebGL shaders for realistic metal and glass reflections",
+      "95+ Lighthouse performance score on Vercel",
+      "Fully responsive, with graceful fallback on low-end devices",
+    ],
+    liveUrl: "https://landing-page-mt.vercel.app",
+    featured: true,
+  },
 ];

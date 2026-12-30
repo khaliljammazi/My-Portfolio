@@ -15,13 +15,13 @@ function getSmartResponse(message: string): string {
   if (/\b(hello|hi|hey|sup|howdy)\b/.test(m))
     return "Hey there! 👋 Ask me about Khalil's skills, projects, experience, or how to get in touch.";
   if (/\b(project|work|portfolio|built|created|showcase)\b/.test(m))
-    return "Featured work includes the Maroc Telecom rebranding (Liferay + React, +340% performance) and a Three.js 3D iPhone landing page. Scroll to the Projects section to see more!";
+    return "Featured work includes the BEA and ATIB banking portals, the Maroc Telecom portal redesign (30M+ monthly visitors), a Maroc Telecom AI/RAG e-commerce assistant, and a Three.js 3D iPhone landing page. Scroll to the Projects section to see more!";
   if (/\b(skill|tech|stack|language|framework|tool)\b/.test(m))
-    return "Khalil works with React, Next.js, Vue.js, TypeScript, Node.js, Three.js, MongoDB, PostgreSQL, Docker, and more. Full list in the About section!";
+    return "Khalil works with React, Angular, Next.js, Nuxt.js, TypeScript, Java, Spring Boot, Kafka, Liferay DXP, Keycloak, Docker, Kubernetes, PostgreSQL, and more. Full list in the About section!";
   if (/\b(contact|hire|freelance|together|reach|available|work with)\b/.test(m))
     return "Khalil is open to freelance work! Head to the Contact page or email khalil.jammazi366@gmail.com directly.";
   if (/\b(experience|year|background|about)\b/.test(m))
-    return "Khalil has 4+ years building modern web applications — from responsive frontends to scalable backends. Based in Tunisia, working with clients globally.";
+    return "Khalil has 4+ years of experience as a Full-Stack Engineer building enterprise web applications in banking, telecom, and retail — from React and Angular frontends to Spring Boot, Kafka, and Liferay backends. Based in Tunisia, working with international teams.";
   if (/\b(resume|cv|download)\b/.test(m))
     return "Click the Resume button in the navigation bar at the top of the page to download it!";
   if (/\b(price|cost|rate|budget|charge|fee)\b/.test(m))
@@ -29,7 +29,7 @@ function getSmartResponse(message: string): string {
   if (/\b(location|where|country|timezone|based|tunisia)\b/.test(m))
     return "Khalil is based in Tunisia 🇹🇳 and works remotely with clients worldwide across all time zones.";
   if (/\b(name|who are you|who is)\b/.test(m))
-    return "Khalil Jammazi — a full-stack developer passionate about building fast, beautiful, and scalable web applications.";
+    return "Khalil Jammazi — a Full-Stack Engineer building scalable enterprise web applications, secure integrations, and AI/RAG systems.";
   if (/\b(3d|threejs|three\.js|webgl)\b/.test(m))
     return "Khalil builds immersive 3D experiences with Three.js and WebGL — including this portfolio's liquid hero animation and a 3D iPhone showcase!";
 

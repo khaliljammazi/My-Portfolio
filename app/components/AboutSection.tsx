@@ -41,12 +41,16 @@ const techStack = [
   {name : "Angular", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angularjs/angularjs-original.svg"},
   { name: "TypeScript", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" },
   { name: "JavaScript", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" },
+  { name: "Java", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" },
+  { name: "Spring Boot", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" },
+  { name: "Apache Kafka", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apachekafka/apachekafka-original.svg" },
   { name: "Node.js", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" },
   { name: "Tailwind CSS", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" },
   { name: "MongoDB", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" },
   { name: "PostgreSQL", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" },
   { name: "Git", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" },
   { name: "Docker", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" },
+  { name: "Kubernetes", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-plain.svg" },
   { name: "Python", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" },
   { name: "Figma", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" },
 ];
@@ -110,8 +114,8 @@ export function AboutSection() {
           </h2>
           <p className="text-base sm:text-lg md:text-xl text-[hsl(var(--muted-foreground))] max-w-3xl mx-auto leading-relaxed px-4">
             I&apos;m <span className="text-[var(--secondary)] font-semibold">Mohamed Khalil Jammazi</span>,
-            a front-end and full-stack developer building high-traffic portals, micro-frontends,
-            back-office tools, and API-driven applications for international teams.
+            a full-stack engineer building high-traffic portals, secure banking platforms,
+            micro-frontends, and API-driven applications for international teams.
           </p>
         </motion.div>
 
@@ -127,18 +131,18 @@ export function AboutSection() {
           <div className="bg-[hsl(var(--card))] border border-[hsl(var(--border))] rounded-xl md:rounded-2xl p-5 md:p-8 hover:border-[var(--secondary)] transition-colors">
             <h3 className="text-lg sm:text-xl md:text-2xl font-bold mb-3 md:mb-4 text-[hsl(var(--foreground))]">What I Do</h3>
             <p className="text-sm sm:text-base text-[hsl(var(--muted-foreground))] leading-relaxed">
-              I turn complex telecom, banking, retail, and analytics requirements into responsive
-              interfaces and reliable integrations. My work spans customer portals, enterprise
-              back offices, embedded BI dashboards, and AI-assisted support platforms.
+              I turn complex banking, telecom, and retail requirements into responsive interfaces
+              and reliable integrations. My work spans customer portals, enterprise back offices,
+              embedded BI dashboards, and AI/RAG support platforms.
             </p>
           </div>
 
           <div className="bg-[hsl(var(--card))] border border-[hsl(var(--border))] rounded-xl md:rounded-2xl p-5 md:p-8 hover:border-[var(--secondary)] transition-colors">
             <h3 className="text-lg sm:text-xl md:text-2xl font-bold mb-3 md:mb-4 text-[hsl(var(--foreground))]">Tech Stack</h3>
             <p className="text-sm sm:text-base text-[hsl(var(--muted-foreground))] leading-relaxed">
-              I work across Angular, React, Vue.js, Nuxt.js, TypeScript, Java, Spring Boot,
-              Liferay DXP, REST APIs, and Qlik Sense, with practical experience in
-              micro-frontends, CI/CD, data platforms, and AI/RAG systems.
+              I work across Angular, React, Next.js, Nuxt.js, TypeScript, Java, Spring Boot,
+              Apache Kafka, Liferay DXP, Keycloak, REST APIs, and Qlik Sense, with practical
+              experience in microservices, micro-frontends, CI/CD, and AI/RAG systems.
             </p>
           </div>
         </motion.div>

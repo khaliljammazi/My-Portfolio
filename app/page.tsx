@@ -6,10 +6,10 @@ import { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next"
 export const metadata: Metadata = {
   title: "Home",
-  description: "Mohamed Khalil Jammazi is a front-end and full-stack developer building high-traffic telecom portals, banking integrations, micro-frontends, and enterprise applications.",
+  description: "Mohamed Khalil Jammazi is a Full-Stack Engineer building high-traffic telecom portals, digital banking platforms, micro-frontends, and AI/RAG applications.",
   openGraph: {
-    title: "Mohamed Khalil Jammazi | Enterprise Front-End & Full-Stack Developer",
-    description: "Case studies across telecom, banking, retail, embedded analytics, and scalable web platforms.",
+    title: "Mohamed Khalil Jammazi | Full-Stack Engineer",
+    description: "Case studies across telecom, banking, retail, embedded analytics, and AI/RAG platforms.",
   },
 };
 

@@ -17,7 +17,7 @@ export function Hero() {
 
   const stats = [
     { label: "Years building products", value: "4+" },
-    { label: "Core specialities", value: "Web · Data" }
+    { label: "Core specialities", value: "Web · Data · AI" }
   ];
 
   return (
@@ -46,7 +46,7 @@ export function Hero() {
             <span className="text-xs md:text-sm font-medium text-[hsl(var(--foreground))]">Available for freelance work</span>
           </motion.div>
 
-          <h1 className="sr-only">Jammazi Khalil — Full-Stack Developer building scalable digital products</h1>
+          <h1 className="sr-only">Jammazi Khalil — Full-Stack Engineer building scalable digital products</h1>
           
           <BlurText
             text="I build digital products that perform."
@@ -57,7 +57,7 @@ export function Hero() {
           />
           
           <BlurText
-            text="I'm Jammazi Khalil, a full-stack developer creating scalable web platforms, interactive experiences, and enterprise applications."
+            text="I'm Jammazi Khalil, a full-stack engineer creating scalable web platforms, secure integrations, and enterprise applications."
             delay={200}
             animateBy="words"
             className="text-[hsl(var(--muted-foreground))] text-base sm:text-lg md:text-xl lg:text-2xl max-w-2xl text-center leading-relaxed px-2"
