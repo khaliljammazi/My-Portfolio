@@ -1,4 +1,46 @@
 import { NextRequest, NextResponse } from "next/server";
+import nodemailer from "nodemailer";
+
+export const runtime = "nodejs";
+
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
+const RATE_LIMIT_MAX_REQUESTS = 5;
+const RATE_LIMIT_MAX_ENTRIES = 1000;
+
+const rateLimitStore = new Map<string, { count: number; resetAt: number }>();
+
+const getClientIp = (req: NextRequest) => {
+  const forwardedFor = req.headers.get("x-forwarded-for");
+  if (forwardedFor) {
+    return forwardedFor.split(",")[0]?.trim() || "unknown";
+  }
+  return req.headers.get("x-real-ip") ?? "unknown";
+};
+
+const isRateLimited = (key: string) => {
+  const now = Date.now();
+
+  if (rateLimitStore.size > RATE_LIMIT_MAX_ENTRIES) {
+    for (const [entryKey, entry] of rateLimitStore) {
+      if (entry.resetAt <= now) {
+        rateLimitStore.delete(entryKey);
+      }
+    }
+  }
+
+  const entry = rateLimitStore.get(key);
+  if (!entry || entry.resetAt <= now) {
+    rateLimitStore.set(key, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
+    return false;
+  }
+
+  if (entry.count >= RATE_LIMIT_MAX_REQUESTS) {
+    return true;
+  }
+
+  entry.count += 1;
+  return false;
+};
 
 const escapeHtml = (value: string) =>
   value.replace(/[&<>'"]/g, (character) => ({
@@ -10,15 +52,34 @@ const escapeHtml = (value: string) =>
   })[character] ?? character);
 
 export async function POST(req: NextRequest) {
+  if (isRateLimited(getClientIp(req))) {
+    return NextResponse.json(
+      { error: "Too many requests. Please try again later." },
+      {
+        status: 429,
+        headers: { "Retry-After": String(Math.ceil(RATE_LIMIT_WINDOW_MS / 1000)) },
+      }
+    );
+  }
+
   const body = await req.json().catch(() => null);
 
-  if (!body) {
+  if (!body || typeof body !== "object") {
     return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
   }
 
-  const { name, email, subject, message, budget, timeline } = body as Record<string, string>;
+  const { name, email, subject, message, budget, timeline } = body as Record<string, unknown>;
 
-  if (!name || !email || !subject || !message) {
+  if (
+    typeof name !== "string" ||
+    typeof email !== "string" ||
+    typeof subject !== "string" ||
+    typeof message !== "string" ||
+    !name.trim() ||
+    !email.trim() ||
+    !subject.trim() ||
+    !message.trim()
+  ) {
     return NextResponse.json({ error: "Name, email, subject, and message are required." }, { status: 400 });
   }
 
@@ -31,10 +92,23 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Please provide a valid email address." }, { status: 400 });
   }
 
-  const RESEND_API_KEY = process.env.RESEND_API_KEY;
-  const TO_EMAIL = process.env.CONTACT_EMAIL ?? "khalil.jammazi366@gmail.com";
+  const smtpHost = process.env.SMTP_HOST;
+  const smtpPort = Number(process.env.SMTP_PORT ?? "587");
+  const smtpUser = process.env.SMTP_USER;
+  const smtpPassword = process.env.SMTP_PASSWORD;
+  const toEmail = process.env.CONTACT_EMAIL;
+  const fromEmail = process.env.SMTP_FROM ?? smtpUser;
 
-  if (!RESEND_API_KEY) {
+  if (
+    !smtpHost ||
+    !Number.isInteger(smtpPort) ||
+    smtpPort < 1 ||
+    smtpPort > 65535 ||
+    !smtpUser ||
+    !smtpPassword ||
+    !fromEmail ||
+    !toEmail
+  ) {
     return NextResponse.json({ error: "Email service is not configured." }, { status: 500 });
   }
 
@@ -43,8 +117,8 @@ export async function POST(req: NextRequest) {
     email: escapeHtml(email),
     subject: escapeHtml(subject),
     message: escapeHtml(message),
-    budget: escapeHtml(budget ?? ""),
-    timeline: escapeHtml(timeline ?? ""),
+    budget: escapeHtml(typeof budget === "string" ? budget : ""),
+    timeline: escapeHtml(typeof timeline === "string" ? timeline : ""),
   };
 
   const html = `
@@ -64,24 +138,26 @@ export async function POST(req: NextRequest) {
     </div>
   `;
 
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${RESEND_API_KEY}`,
+  const transporter = nodemailer.createTransport({
+    host: smtpHost,
+    port: smtpPort,
+    secure: process.env.SMTP_SECURE === "true" || smtpPort === 465,
+    auth: {
+      user: smtpUser,
+      pass: smtpPassword,
     },
-    body: JSON.stringify({
-      from: "Portfolio Contact <onboarding@resend.dev>",
-      to: TO_EMAIL,
-      reply_to: email,
-      subject: `[Portfolio] ${subject}`,
-      html,
-    }),
   });
 
-  if (!res.ok) {
-    const err = await res.json().catch(() => ({}));
-    console.error("Resend error:", err);
+  try {
+    await transporter.sendMail({
+      from: fromEmail,
+      to: toEmail,
+      replyTo: email,
+      subject: `[Portfolio] ${subject}`,
+      html,
+    });
+  } catch (error) {
+    console.error("SMTP error:", error);
     return NextResponse.json({ error: "Failed to send email. Please try again." }, { status: 500 });
   }
 

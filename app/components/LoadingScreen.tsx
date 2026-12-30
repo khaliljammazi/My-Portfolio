@@ -46,7 +46,7 @@ export function LoadingScreen() {
               <div className="relative w-36 h-36 rounded-full p-[3px] bg-gradient-to-r from-[var(--secondary)] via-[hsl(var(--primary))] to-[var(--secondary)] shadow-2xl">
                 <div className="relative w-full h-full rounded-full bg-[hsl(var(--background))] flex items-center justify-center overflow-hidden">
                   <Image
-                    src="/img/loder-avatar-img.svg"
+                    src="/img/loder-avatar-img.webp"
                     alt="Khalil Jammazi cartoon avatar"
                     width={144}
                     height={144}

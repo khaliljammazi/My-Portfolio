@@ -8,32 +8,32 @@ export type Brand = {
 export const brands: Brand[] = [
   {
     name: "Orange",
-    logo: "https://www.orange.tn/images/logo.svg",
+    logo: "/brands/orange.svg",
     url: "https://www.orange.tn",
   },
   {
     name: "Keyrus",
-    logo: "https://images.teamtailor-cdn.com/images/s3/teamtailor-production/logotype-v3/image_uploads/52d418ee-2276-4679-b876-a053b6c84ffc/original.png?1678814418",
+    logo: "/brands/keyrus.png",
     url: "https://jobs.keyrus.tn/",
   },
   {
     name: "Maroc Telecom",
-    logo: "https://www.iam.ma/o/iam-theme/assets/img/logo.svg",
+    logo: "/brands/maroc-telecom.svg",
     url: "https://www.iam.ma",
   },
   {
     name: "Wafacash",
-    logo: "https://www.wafacash.ma/sites/default/files/styles/webp/public/2025-04/Logo_Wafacash_MarocB.png.webp?itok=AQgKJayv",
+    logo: "/brands/wafacash.png",
     url: "https://www.wafacash.ma/fr",
   },
   {
     name: "Royal Air Maroc",
-    logo: "https://www.royalairmaroc.com/o/ram-airways-theme/2025/assets/images/logo_ram.svg",
+    logo: "/brands/royal-air-maroc.svg",
     url: "https://www.royalairmaroc.com",
   },
   {
     name: "ATIB Bank",
-    logo: "https://atib.ly/documents/33593/0/Logo+%281%29.svg/784e427c-b1f5-1703-7742-05266caab2ef?version=1.0&t=1754471542579",
+    logo: "/brands/atib-bank.svg",
     url: "https://atib.ly/",
   }
 ];
